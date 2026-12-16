@@ -14,7 +14,6 @@ function AddBlog() {
     title: '',
     body: '',
     tags: '',
-    views: '',
     likes: '',
     dislikes: ''
   })
@@ -29,7 +28,7 @@ function AddBlog() {
       body: blogDetails.body,
       tags: blogDetails.tags.split(',').map(tag => tag.trim()),
       userId: 1,
-      views: Number(blogDetails.views),
+      views: 0,
       reactions: {
         likes: Number(blogDetails.likes),
         dislikes: Number(blogDetails.dislikes)
@@ -38,186 +37,189 @@ function AddBlog() {
 
     dispatch(addBlog(newBlog))
 
-   Swal.fire({
-    title:"Success",
-    text:"Blog added successfully!!",
-    icon:'success',
-    confirmButtonText:'Ok'
-   })
+    Swal.fire({
+      title: "Success",
+      text: "Blog added successfully!!",
+      icon: 'success',
+      confirmButtonText: 'Ok'
+    })
 
     navigate('/')
 
   }
 
   return (
-    <div className='container my-5 pt-5'>
+    <div
+      className='container-fluid py-5'
+      style={{ backgroundColor: '#F8F9FA', minHeight: '100vh' }}
+    >
 
-      <div className='row justify-content-center'>
+      <div className='container my-4'>
 
-        <div className='col-lg-7'>
+        {/* Heading */}
+        <div className='text-center mb-4'>
 
-          <div className='border rounded shadow p-4'>
+          <p className='text-primary fw-bold mb-2'
+            style={{ letterSpacing: '3px', fontSize: '13px' }}>
+            SHARE YOUR THOUGHTS
+          </p>
 
-            <h2 className='text-center fw-bold text-danger mb-4'>
-              Add New Blog
-            </h2>
+          <h1 className='fw-bold text-dark mb-3'>
+            Create a New Blog
+          </h1>
 
-            <form onSubmit={handleAddBlog}>
+          <div className='mx-auto bg-primary rounded'
+            style={{ width: '70px', height: '4px' }}>
+          </div>
 
-              {/* Blog Title */}
-              <div className='mb-3'>
+          <p className='text-secondary mt-3'>
+            Write something interesting and share it with the world.
+          </p>
 
-                <label className='form-label fw-bold'>
-                  Blog Title
-                </label>
+        </div>
 
-                <input
-                  type='text'
-                  className='form-control'
-                  placeholder='Enter blog title'
-                  value={blogDetails.title}
-                  onChange={(e) => setBlogDetails({
-                    ...blogDetails,
-                    title: e.target.value
-                  })}
-                  required
-                />
+        <div className='row justify-content-center'>
 
-              </div>
+          <div className='col-lg-7 col-md-9'>
 
-              {/* Description */}
-              <div className='mb-3'>
+            <div className='bg-white rounded-3 shadow-sm border-0 p-4 p-md-5'>
 
-                <label className='form-label fw-bold'>
-                  Description
-                </label>
+              <form onSubmit={handleAddBlog}>
 
-                <textarea
-                  className='form-control'
-                  rows='6'
-                  placeholder='Enter blog description'
-                  value={blogDetails.body}
-                  onChange={(e) => setBlogDetails({
-                    ...blogDetails,
-                    body: e.target.value
-                  })}
-                  required
-                />
+                {/* Blog Title */}
+                <div className='mb-3'>
 
-              </div>
+                  <label className='form-label fw-bold'>
+                    Blog Title
+                  </label>
 
-              {/* Tags */}
-              <div className='mb-3'>
+                  <input
+                    type='text'
+                    className='form-control'
+                    placeholder='Enter blog title'
+                    value={blogDetails.title}
+                    onChange={(e) => setBlogDetails({
+                      ...blogDetails,
+                      title: e.target.value
+                    })}
+                    required
+                  />
 
-                <label className='form-label fw-bold'>
-                  Tags
-                </label>
+                </div>
 
-                <input
-                  type='text'
-                  className='form-control'
-                  placeholder='technology, coding, react'
-                  value={blogDetails.tags}
-                  onChange={(e) => setBlogDetails({
-                    ...blogDetails,
-                    tags: e.target.value
-                  })}
-                  required
-                />
+                {/* Description */}
+                <div className='mb-3'>
 
-                <small className='text-muted'>
-                  Enter multiple tags separated by commas.
-                </small>
+                  <label className='form-label fw-bold'>
+                    Description
+                  </label>
 
-              </div>
+                  <textarea
+                    className='form-control'
+                    rows='6'
+                    placeholder='Enter blog description'
+                    value={blogDetails.body}
+                    onChange={(e) => setBlogDetails({
+                      ...blogDetails,
+                      body: e.target.value
+                    })}
+                    required
+                  />
 
-              {/* Views */}
-              <div className='mb-3'>
+                </div>
 
-                <label className='form-label fw-bold'>
-                  Number of Views
-                </label>
+                {/* Tags */}
+                <div className='mb-3'>
 
-                <input
-                  type='number'
-                  className='form-control'
-                  placeholder='Enter views'
-                  min='0'
-                  value={blogDetails.views}
-                  onChange={(e) => setBlogDetails({
-                    ...blogDetails,
-                    views: e.target.value
-                  })}
-                  required
-                />
+                  <label className='form-label fw-bold'>
+                    Tags
+                  </label>
 
-              </div>
+                  <input
+                    type='text'
+                    className='form-control'
+                    placeholder='technology, coding, react'
+                    value={blogDetails.tags}
+                    onChange={(e) => setBlogDetails({
+                      ...blogDetails,
+                      tags: e.target.value
+                    })}
+                    required
+                  />
 
-              {/* Likes */}
-              <div className='mb-3'>
+                  <small className='text-muted'>
+                    Enter multiple tags separated by commas.
+                  </small>
 
-                <label className='form-label fw-bold'>
-                  Number of Likes
-                </label>
+                </div>
 
-                <input
-                  type='number'
-                  className='form-control'
-                  placeholder='Enter likes'
-                  min='0'
-                  value={blogDetails.likes}
-                  onChange={(e) => setBlogDetails({
-                    ...blogDetails,
-                    likes: e.target.value
-                  })}
-                  required
-                />
+                {/* Likes */}
+                <div className='mb-3'>
 
-              </div>
+                  <label className='form-label fw-bold'>
+                    Number of Likes
+                  </label>
 
-              {/* Dislikes */}
-              <div className='mb-3'>
+                  <input
+                    type='number'
+                    className='form-control'
+                    placeholder='Enter likes'
+                    min='0'
+                    value={blogDetails.likes}
+                    onChange={(e) => setBlogDetails({
+                      ...blogDetails,
+                      likes: e.target.value
+                    })}
+                    required
+                  />
 
-                <label className='form-label fw-bold'>
-                  Number of Dislikes
-                </label>
+                </div>
 
-                <input
-                  type='number'
-                  className='form-control'
-                  placeholder='Enter dislikes'
-                  min='0'
-                  value={blogDetails.dislikes}
-                  onChange={(e) => setBlogDetails({
-                    ...blogDetails,
-                    dislikes: e.target.value
-                  })}
-                  required
-                />
+                {/* Dislikes */}
+                <div className='mb-4'>
 
-              </div>
+                  <label className='form-label fw-bold'>
+                    Number of Dislikes
+                  </label>
 
-              {/* Buttons */}
-              <div className='d-flex justify-content-between'>
+                  <input
+                    type='number'
+                    className='form-control'
+                    placeholder='Enter dislikes'
+                    min='0'
+                    value={blogDetails.dislikes}
+                    onChange={(e) => setBlogDetails({
+                      ...blogDetails,
+                      dislikes: e.target.value
+                    })}
+                    required
+                  />
 
-                <button
-                  type='button'
-                  className='btn btn-secondary'
-                  onClick={() => navigate('/')}
-                >
-                  Cancel
-                </button>
+                </div>
 
-                <button
-                  type='submit'
-                  className='btn btn-info'
-                >
-                  Add Blog
-                </button>
+                {/* Buttons */}
+                <div className='d-flex justify-content-between align-items-center mt-4'>
 
-              </div>
+                  <button
+                    type='button'
+                    className='btn btn-secondary px-4'
+                    onClick={() => navigate('/')}
+                  >
+                    Cancel
+                  </button>
 
-            </form>
+                  <button
+                    type='submit'
+                    className='btn btn-primary px-4'
+                  >
+                    Add Blog
+                  </button>
+
+                </div>
+
+              </form>
+
+            </div>
 
           </div>
 

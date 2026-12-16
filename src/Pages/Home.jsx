@@ -1,97 +1,101 @@
-
 import React, { useEffect } from 'react'
-import Card from 'react-bootstrap/Card';
-import { useDispatch, useSelector } from 'react-redux';
-import { Link } from 'react-router-dom';
-import { getAllBlogs, searchBlog } from '../redux/slices/blogSlice';
-import { faPlus } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { useDispatch, useSelector } from 'react-redux'
+import { Link } from 'react-router-dom'
+import { getAllBlogs, searchBlog } from '../redux/slices/blogSlice'
 
 function Home() {
 
   const dispatch = useDispatch()
+  const { allBlogs, dummyAllBlogs } = useSelector(state => state.blogReducer)
 
   useEffect(() => {
     dispatch(getAllBlogs())
-  }, [])
-
-  const { loading, allBlogs } = useSelector(state => state.blogReducer)
+  }, [dispatch])
 
   return (
-    <>
-      {
-        loading ?
+    <div>
 
-          <div>
-            <h1 className='text-center'>Loading</h1>
-          </div>
+      {/* Hero Section */}
+      <div
+        style={{
+          height: '100vh',
+          background: 'url(/heroimage.png)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundAttachment: 'fixed'
+        }}
+      >
+      </div>
 
-          :  
+      {/* Marquee Section */}
+      <div className='bg-primary text-white py-2'>
+        <marquee>
+          Welcome to BlogNest - Explore, Read and Share Your Thoughts!
+        </marquee>
+      </div>
 
-          <div>
-            <h1 className='text-center fw-bold fs-2 pt-5 mt-5  text-danger'>
-              Our Blogs
-            </h1>
+      {/* Our Blogs Section */}
+      <div className='container py-5'>
 
-            <div className='d-flex justify-content-center align-items-center mt-4'>
-              <input
-                type='text'
-                placeholder='Search blogs by title'
-                className='form-control w-25'
-                onChange={(e) => dispatch(searchBlog(e.target.value))}
-              />
+        <h2 className='text-center fw-bold mb-4'>
+          Our Blogs
+        </h2>
 
-              <Link to={'/add-blog'} className='ms-2 btn btn-info'>
-                Add Blog  <FontAwesomeIcon icon={faPlus}/>
-              </Link>
-            </div>
+        {/* Search and Add Blog */}
+        <div className='d-flex justify-content-center my-4'>
 
-            <div className='row mt-5 p-5'>
+          <input
+            type='text'
+            className='form-control w-25'
+            placeholder='Search blogs...'
+            onChange={(e) => dispatch(searchBlog(e.target.value))}
+          />
 
-              {
-                allBlogs?.length > 0 ?
+          <Link to='/add-blog' className='btn btn-primary ms-4'>
+            Add Blog
+          </Link>
 
-                  allBlogs.map((blog) => (
+        </div>
 
-                    <div className='col-4 my-2' key={blog.id}>
+        {/* Blog Cards */}
+        <div className='row'>
 
-                      <Card className='rounded shadow p-2 h-100'>
+          {dummyAllBlogs?.length > 0 ? (
+            dummyAllBlogs.map((blog) => (
+              <div className='col-md-4 mb-4' key={blog.id}>
 
-                        <Card.Body className='text-center'>
+                <div className='card shadow-sm h-100'>
 
-                          <Card.Title className='fw-bold'>
-                            {blog?.title}
-                          </Card.Title>
+                  <div className='card-body d-flex flex-column'>
 
-                          
+                    <h5 className='card-title fw-bold mb-4'>
+                      {blog.title}
+                    </h5>
 
-                       
+                    <Link
+                      to={`/blog-details/${blog.id}`}
+                      className='btn btn-primary mt-auto'
+                    >
+                      Details
+                    </Link>
 
-                          <Link
-                            to={`/blog-details/${blog.id}`}
-                            className='btn btn-info'
-                          >
-                             Details
-                          </Link>
-
-                        </Card.Body>
-
-                      </Card>
-
-                    </div>
-                  ))
-
-                  :
-
-                  <div>
-                    <h1>No Blogs</h1>
                   </div>
-              }
 
+                </div>
+
+              </div>
+            ))
+          ) : (
+            <div className='text-center'>
+              No blogs found
             </div>
-          </div>
-      }
-    </>
+          )}
+
+        </div>
+
+      </div>
+
+    </div>
   )
 }
 

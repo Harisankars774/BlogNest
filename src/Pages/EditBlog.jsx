@@ -50,54 +50,92 @@ function EditBlog() {
   }
 
   return (
-    <div className="container mt-5">
+    <div style={{ backgroundColor: '#f3efff', minHeight: '100vh' }} className="py-5">
 
-      <h2 className="text-center mb-4">Edit Blog</h2>
+      <div className="container">
 
-      <form onSubmit={handleUpdate}>
+        <div className="row justify-content-center">
 
-        <label className="form-label">Blog Title</label>
-        <input
-          className="form-control mb-3"
-          placeholder="Enter blog title"
-          value={blog.title}
-          onChange={e => setBlog({ ...blog, title: e.target.value })}
-          required
-        />
+          <div className="col-lg-8 col-md-10">
 
-        <label className="form-label">Description</label>
-        <textarea
-          className="form-control mb-3"
-          placeholder="Enter description"
-          rows="5"
-          value={blog.body}
-          onChange={e => setBlog({ ...blog, body: e.target.value })}
-          required
-        />
+            <div className="bg-white p-4 p-md-5 rounded-4 shadow">
 
-        <label className="form-label">Tags</label>
-        <input
-          className="form-control mb-3"
-          placeholder="Enter tags separated by commas"
-          value={blog.tags}
-          onChange={e => setBlog({ ...blog, tags: e.target.value })}
-        />
+              <h2 className="text-center mb-2 fw-bold" style={{ color: '#5426bd' }}>
+                Edit Your Blog
+              </h2>
 
-        <label className="form-label">User ID</label>
-        <input
-          type="number"
-          className="form-control mb-3"
-          placeholder="Enter user ID"
-          value={blog.userId}
-          onChange={e => setBlog({ ...blog, userId: e.target.value })}
-          required
-        />
+              <p className="text-center text-secondary mb-4">
+                Make changes and update your story.
+              </p>
 
-        <button type="submit" className="btn btn-primary">
-          Update Blog
-        </button>
+              <form onSubmit={handleUpdate}>
 
-      </form>
+                <label className="form-label fw-semibold">Blog Title</label>
+                <input
+                  className="form-control mb-4 py-2"
+                  placeholder="Enter blog title"
+                  value={blog.title}
+                  onChange={e => setBlog({ ...blog, title: e.target.value })}
+                  required
+                />
+
+                <label className="form-label fw-semibold">Description</label>
+                <textarea
+                  className="form-control mb-4"
+                  placeholder="Enter description"
+                  rows="6"
+                  value={blog.body}
+                  onChange={e => setBlog({ ...blog, body: e.target.value })}
+                  required
+                />
+
+                <label className="form-label fw-semibold">Tags</label>
+                <input
+                  className="form-control mb-4 py-2"
+                  placeholder="Enter tags separated by commas"
+                  value={blog.tags}
+                  onChange={e => setBlog({ ...blog, tags: e.target.value })}
+                />
+
+                <label className="form-label fw-semibold">User ID</label>
+                <input
+                  type="number"
+                  className="form-control mb-4 py-2"
+                  placeholder="Enter user ID"
+                  value={blog.userId}
+                  onChange={e => setBlog({ ...blog, userId: e.target.value })}
+                  required
+                />
+
+                <div className="d-flex justify-content-center gap-3 mt-3">
+
+                  <button
+                    type="submit"
+                    className="btn text-white px-4 py-2 fw-semibold"
+                    style={{ backgroundColor: '#6336d5' }}
+                  >
+                    Update Blog
+                  </button>
+
+                  <button
+                    type="button"
+                    className="btn btn-outline-secondary px-4 py-2"
+                    onClick={() => navigate(`/blog-details/${id}`)}
+                  >
+                    Cancel
+                  </button>
+
+                </div>
+
+              </form>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
 
     </div>
   )
