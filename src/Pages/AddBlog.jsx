@@ -138,7 +138,7 @@ function AddBlog() {
                   <input
                     type='text'
                     className='form-control'
-                    placeholder='technology, coding, react'
+                    placeholder='Enter tags'
                     value={blogDetails.tags}
                     onChange={(e) => setBlogDetails({
                       ...blogDetails,
@@ -147,9 +147,7 @@ function AddBlog() {
                     required
                   />
 
-                  <small className='text-muted'>
-                    Enter multiple tags separated by commas.
-                  </small>
+                 
 
                 </div>
 
@@ -163,7 +161,7 @@ function AddBlog() {
                   <input
                     type='number'
                     className='form-control'
-                    placeholder='Enter likes'
+                    placeholder='Enter count of  likes'
                     min='0'
                     value={blogDetails.likes}
                     onChange={(e) => setBlogDetails({
@@ -185,7 +183,7 @@ function AddBlog() {
                   <input
                     type='number'
                     className='form-control'
-                    placeholder='Enter dislikes'
+                    placeholder='Enter count of dislikes'
                     min='0'
                     value={blogDetails.dislikes}
                     onChange={(e) => setBlogDetails({

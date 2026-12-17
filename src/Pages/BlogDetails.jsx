@@ -10,7 +10,8 @@ import {
 } from '@fortawesome/free-solid-svg-icons'
 import {
   updateLikes,
-  updateDislikes
+  updateDislikes,
+  
 } from '../redux/slices/blogSlice'
 import { addToSaved } from '../redux/slices/savedBlogSlice'
 import Swal from 'sweetalert2'
@@ -62,6 +63,7 @@ function BlogDetails() {
     }
   }
 
+ 
   return (
     <div className='container my-5 pt-5'>
 
@@ -91,7 +93,7 @@ function BlogDetails() {
             </p>
 
             <p>
-              <strong>User ID: </strong>
+              <strong>Author ID: </strong>
               {blog?.userId}
             </p>
 
@@ -130,6 +132,8 @@ function BlogDetails() {
               <Link to={`/edit-blog/${id}`} className='btn btn-secondary'>
                 Edit Blog
               </Link>
+
+             
 
               <Link to='/' className='btn btn-info'>
                 Back to Home

@@ -48,6 +48,13 @@ const blogSlice = createSlice({
       state.dummyAllBlogs.push(action.payload);
     },
 
+    removeBlog:(state,action)=>
+    {
+       state.allBlogs=state.allBlogs.filter(item=>item?.id!=action.payload)
+         state.dummyAllBlogs=state.dummyAllBlogs.filter(item=>item?.id!=action.payload)
+    
+      },
+
     updateLikes: (state, action) => {
       const blog = state.allBlogs.find(
         item => item.id == action.payload
@@ -78,7 +85,7 @@ const blogSlice = createSlice({
         state.loading = true;
       })
 
-      .addCase(getAllBlogs.fulfilled, (state, action) => {
+      builder.addCase(getAllBlogs.fulfilled, (state, action) => {
         state.loading = false;
 
         state.allBlogs = [...action.payload, ...state.addedBlogs];
@@ -86,18 +93,18 @@ const blogSlice = createSlice({
         state.dummyAllBlogs = [...action.payload, ...state.addedBlogs];
       })
 
-      .addCase(getAllBlogs.rejected, (state) => {
+      builder.addCase(getAllBlogs.rejected, (state) => {
         state.loading = false;
       })
 
       // Update Blog
 
-      .addCase(updateBlog.pending, (state) => {
+      builder.addCase(updateBlog.pending, (state) => {
         state.loading = true;
         state.error = '';
       })
 
-      .addCase(updateBlog.fulfilled, (state, action) => {
+      builder.addCase(updateBlog.fulfilled, (state, action) => {
         state.loading = false;
 
         state.allBlogs = state.allBlogs.map(blog =>
@@ -119,20 +126,21 @@ const blogSlice = createSlice({
         );
       })
 
-      .addCase(updateBlog.rejected, (state, action) => {
+      builder.addCase(updateBlog.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
-      });
+      })
 
   }
 
-});
+})
 
 export const {
   searchBlog,
   addBlog,
+  removeBlog,  
   updateLikes,
   updateDislikes
 } = blogSlice.actions;
 
-export default blogSlice.reducer;
+export default blogSlice.reducer

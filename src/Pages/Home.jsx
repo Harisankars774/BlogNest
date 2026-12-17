@@ -1,7 +1,9 @@
 import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
-import { getAllBlogs, searchBlog } from '../redux/slices/blogSlice'
+import { getAllBlogs, removeBlog, searchBlog } from '../redux/slices/blogSlice'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faPlus } from '@fortawesome/free-solid-svg-icons'
 
 function Home() {
 
@@ -19,13 +21,13 @@ function Home() {
       <div
         style={{
           height: '100vh',
-          background: 'url(/heroimage.png)',
+          background: 'url(/real.png)',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundAttachment: 'fixed'
         }}
       >
-      </div>
+      </div>  
 
       {/* Marquee Section */}
       <div className='bg-primary text-white py-2'>
@@ -52,16 +54,16 @@ function Home() {
           />
 
           <Link to='/add-blog' className='btn btn-primary ms-4'>
-            Add Blog
+           <FontAwesomeIcon className='me-2' icon={faPlus} /> Add Blog
           </Link>
 
         </div>
 
         {/* Blog Cards */}
-        <div className='row'>
+        <div className='row '>
 
-          {dummyAllBlogs?.length > 0 ? (
-            dummyAllBlogs.map((blog) => (
+          {allBlogs?.length > 0 ? (
+            allBlogs.map((blog) => (
               <div className='col-md-4 mb-4' key={blog.id}>
 
                 <div className='card shadow-sm h-100'>
@@ -72,12 +74,18 @@ function Home() {
                       {blog.title}
                     </h5>
 
-                    <Link
+                    <div className='d-flex justify-content-center'>
+                       <Link
                       to={`/blog-details/${blog.id}`}
                       className='btn btn-primary mt-auto'
                     >
                       Details
                     </Link>
+
+                    <button onClick={()=>dispatch(removeBlog(blog?.id))} className='btn btn-danger ms-5'>
+                      Remove blog
+                    </button>
+                      </div>
 
                   </div>
 
