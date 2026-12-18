@@ -139,7 +139,7 @@ export const {
   searchBlog,
   addBlog,
   removeBlog,  
-  updateLikes,
+  updateLikes, 
   updateDislikes
 } = blogSlice.actions;
 
